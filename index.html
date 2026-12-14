@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, follow">
+<title>技术使用与故障排查指南</title>
+<style>
+  :root { --bg: #f5f5f7; --card: #ffffff; --text: #1d1d1f; --sub: #6e6e73; --accent: #0066cc; --border: #e5e5ea; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+  .hero { background: linear-gradient(135deg, #1d1d1f 0%, #2c2c2e 100%); color: #fff; padding: 56px 20px 48px; text-align: center; }
+  .hero h1 { font-size: 28px; font-weight: 700; margin-bottom: 10px; }
+  .hero p { color: #a1a1a6; font-size: 15px; max-width: 600px; margin: 0 auto 24px; }
+  .search-box { max-width: 480px; margin: 0 auto; }
+  .search-box input { width: 100%; padding: 12px 18px; border-radius: 999px; border: none; font-size: 15px; outline: none; background: rgba(255,255,255,0.14); color: #fff; }
+  .search-box input::placeholder { color: #a1a1a6; }
+  .container { max-width: 1040px; margin: -24px auto 60px; padding: 0 20px; }
+  .stats { background: var(--card); border-radius: 14px; padding: 14px 20px; margin-bottom: 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.04); display: flex; justify-content: space-between; font-size: 13px; color: var(--sub); border: 1px solid var(--border); }
+  .sec-title { font-size: 19px; font-weight: 700; margin: 26px 0 14px; color: var(--text); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border-radius: 16px; padding: 22px; text-decoration: none; color: inherit; border: 1px solid var(--border); box-shadow: 0 2px 10px rgba(0,0,0,0.02); transition: transform .18s ease, box-shadow .18s ease; display: flex; flex-direction: column; justify-content: space-between; }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(0,0,0,0.08); }
+  .card-title { font-size: 17px; font-weight: 600; margin-bottom: 10px; line-height: 1.4; }
+  .card-desc { font-size: 13.5px; color: var(--sub); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 16px; }
+  .card-foot { font-size: 13px; font-weight: 500; color: var(--accent); }
+  footer { text-align: center; padding: 24px 20px 40px; font-size: 12.5px; color: var(--sub); }
+</style>
+</head>
+<body>
+  <div class="hero">
+    <h1>技术使用与故障排查指南</h1>
+    <p>按平台分类整理 iOS / Apple ID 配置、账号安全与跨平台社交通讯应用图文文档</p>
+    <div class="search-box">
+      <input type="text" id="q" placeholder="搜索关键词，如：Telegram、验证码、App Store..." oninput="filterCards()">
+    </div>
+  </div>
+  <div class="container">
+    <div class="stats">
+      <span>📚 共收录 <strong id="cnt">25</strong> 篇实用技术文档</span>
+      <span>分类归档 · 持续更新</span>
+    </div>
+    <h2 class="sec-title">📱 iOS &amp; Apple ID 专项指南（19 篇）</h2>
+    <div class="grid">
+    <a class="card" href="./guides/app-store-cannot-connect-fix.html" data-search="切换美区 apple id 后 app store 无法连接或提示“账户未在此商店使用”解决 详细图文教程解决切换美国、日本、香港等外区 apple id 时遇到的 app store 无法连接、一直转圈加载、提示此 apple id 尚未在 itunes 商店使用过等常见报错。">
+      <div class="card-title">切换美区 Apple ID 后 App Store 无法连接或提示“账户未在此商店使用”解决</div>
+      <div class="card-desc">详细图文教程解决切换美国、日本、香港等外区 Apple ID 时遇到的 App Store 无法连接、一直转圈加载、提示此 Apple ID 尚未在 iTunes 商店使用过等常见报错。</div>
+      <div class="card-foot">阅读技术文档 →</div>
+    </a>
+    <a class="card" href="./guides/app-store-update-asks-old-apple-id-password.html" data-search="app store更新软件弹窗要求输入旧apple id密码怎么办？外区应用更新完整解决教程 苹果手机在 app store 点击更新应用时，弹出陌生或旧 apple id 要求输入密码？本文详解 ios 应用数字签名绑定原理及 2 种快速彻底解决方法。">
+      <div class="card-title">App Store更新软件弹窗要求输入旧Apple ID密码怎么办？外区应用更新完整解决教程</div>
+      <div class="card-desc">苹果手机在 App Store 点击更新应用时，弹出陌生或旧 Apple ID 要求输入密码？本文详解 iOS 应用数字签名绑定原理及 2 种快速彻底解决方法。</div>
+      <div class="card-foot">阅读技术文档 →</div>
+    </a>
+    <a class="card" href="./guides/apple-id-anti-ban.html" data-search="2026 美区 apple id 防封防锁定完整教程：新号换绑与安全登录规范 详细讲解购买独享美区及各国苹果 apple id 后的正确登录姿势、密码密保修改步骤，以及防止账号被官方风控停用锁定的核心避坑指南。">
+      <div class="card-title">2026 美区 Apple ID 防封防锁定完整教程：新号换绑与安全登录规范</div>
+      <div class="card-desc">详细讲解购买独享美区及各国苹果 Apple ID 后的正确登录姿势、密码密保修改步骤，以及防止账号被官方风控停用锁定的核心避坑指南。</div>
+      <div class="card-foot">阅读技术文档 →</div>
+    </a>
+    <a class="card" href="./guides/apple-id-family-sharing-guide.html" data-search="苹果家庭共享怎么设置？外区apple id共享已购软件与icloud空间教程 一文看懂 apple id 家庭共享（family sharing）组建与使用规则！教你如何让 6 个同区苹果账号共享已购付费 app、apple music 与 icloud+ 存储空间。">
+      <div class="card-title">苹果家庭共享怎么设置？外区Apple ID共享已购软件与iCloud空间教程</div>
+      <div class="card-desc">一文看懂 Apple ID 家庭共享（Family Sharing）组建与使用规则！教你如何让 6 个同区苹果账号共享已购付费 App、Apple Music 与 iCloud+ 存储空间。</div>
+      <div class="card-foot">阅读技术文档 →</div>
+    </a>
+    <a class="card" href="./guides/apple-id-verification-code-not-received.html" data-search="苹果id验证码收不到怎么解决？双重认证短信与语音接听完整排查教程 登录或注册 apple id 时收不到 6 位验证码？一文详解海外号码漫游拦截、切换语音电话接听、受信任设备弹窗获取及绑定备用受信任号码的完整解决方法。">
+      <div class="card-title">苹果ID验证码收不到怎么解决？双重认证短信与语音接听完整排查教程</div>
+      <div class="card-desc">登录或注册 Apple ID 时收不到 6 位验证码？一文详解海外号码漫游拦截、切换语音电话接听、受信任设备弹窗获取及绑定备用受信任号码的完整解决方法。</div>
+      <div class="card-foot">阅读技术文档 →</div>
+    </a>
+    <a class="card" href="./guides/fix-apple-id-locked.html" data-search="apple id 显示“已停用”或“出于安全原因已被锁定”怎么解除？ 详细图文教程教你如何解决 apple id 被锁定、已停用或出于安全原因被禁用的问题。涵盖通过 iforgot 重置密码、双重认证恢复及常见解锁注意事项，快速恢复账号正常使用。">
+      <div class="card-title">Apple ID 显示“已停用”或“出于安全原因已被锁定”怎么解除？</div>
+      <div class="card-desc">详细图文教程教你如何解决 Apple ID 被锁定、已停用或出于安全原因被禁用的问题。涵盖通过 iforgot 重置密码、双重认证恢复及常见解锁注意事项，快速恢复账号正常使用。</div>
+      <div class="card-foot">阅读技术文档 →</div>
+    </a>
+    <a class="card" href="./guides/free-shared-us-apple-id-notice.html" data-search="2026 最新美区苹果 apple id 共享账号领取注意事项与独享替代方案 解析网上免费公开的美区 apple id 共享账号现状、常见锁定停用风险提示，以及如何低成本获取支持换绑的独享美区苹果 id 成品号。">
+      <div class="card-title">2026 最新美区苹果 Apple ID 共享账号领取注意事项与独享替代方案</div>
+      <div class="card-desc">解析网上免费公开的美区 Apple ID 共享账号现状、常见锁定停用风险提示，以及如何低成本获取支持换绑的独享美区苹果 ID 成品号。</div>
+      <div class="card-foot">阅读技术文档 →</div>
+    </a>
+    <a class="card" href="./guides/ios-new-user-guide.html" data-search="2026 ios 新手入门全指南：新机设置、核心手势与防锁号登录教程 2026 最新 iphone 与 ios 新手保姆级入门教程：涵盖全面屏核心手势、系统 icloud 与 app store 账号分离防锁号铁律、电池健康优化、icloud 5gb 空间清理及效率快捷键技巧。">
+      <div class="card-title">2026 iOS 新手入门全指南：新机设置、核心手势与防锁号登录教程</div>
+      <div class="card-desc">2026 最新 iPhone 与 iOS 新手保姆级入门教程：涵盖全面屏核心手势、系统 iCloud 与 App Store 账号分离防锁号铁律、电池健康优化、iCloud 5GB 空间清理及效率快捷键技巧。</div>
+      <div class="card-foot">阅读技术文档 →</div>
+    </a>
+    <a class="card" href="./guides/iphone-account-settings-guide.html" data-search="苹果手机账号设置教程：icloud与app store双账号分离、订阅管理与资料修改指南 一文掌握 iphone 账号核心设置技巧！详解如何在设置里登录国区 icloud 同步数据、在 app store 独立登录外区 id 下载软件，以及取消自动续费订阅的方法。">
+      <div class="card-title">苹果手机账号设置教程：iCloud与App Store双账号分离、订阅管理与资料修改指南</div>
+      <div class="card-desc">一文掌握 iPhone 账号核心设置技巧！详解如何在设置里登录国区 iCloud 同步数据、在 App Store 独立登录外区 ID 下载软件，以及取消自动续费订阅的方法。</div>
+      <div class="card-foot">阅读技术文档 →</div>
+    </a>
+    <a class="card" href="./guides/iphone-privacy-permissions-guide.html" data-search="苹果手机权限设置教程：ios定位、照片、追踪与后台隐私精细化管控指南 新机到手或更新 ios 系统后必调的隐私与权限设置！教你如何关闭跨 app 追踪、限制精准定位与相册局部授权、关闭后台无用刷新以保护隐私并提升续航。">
+      <div class="card-title">苹果手机权限设置教程：iOS定位、照片、追踪与后台隐私精细化管控指南</div>
+      <div class="card-desc">新机到手或更新 iOS 系统后必调的隐私与权限设置！教你如何关闭跨 App 追踪、限制精准定位与相册局部授权、关闭后台无用刷新以保护隐私并提升续航。</div>
+      <div class="card-foot">阅读技术文档 →</div>
+    </a>
+    <a class="card" href="./guides/iphone-security-usage-guide.html" data-search="苹果手机安全使用教程：防锁机、防诈骗与双重认证核心设置指南 新买或日常使用 iphone 必看安全指南！详解为什么绝不能在设置 icloud 登录陌生账号、开启失窃设备保护、识别虚假 apple 钓鱼邮件及防盗防锁机铁律。">
+      <div class="card-title">苹果手机安全使用教程：防锁机、防诈骗与双重认证核心设置指南</div>
+      <div class="card-desc">新买或日常使用 iPhone 必看安全指南！详解为什么绝不能在设置 iCloud 登录陌生账号、开启失窃设备保护、识别虚假 Apple 钓鱼邮件及防盗防锁机铁律。</div>
+      <div class="card-foot">阅读技术文档 →</div>
+    </a>
+    <a class="card" href="./guides/jp-kr-hk-tw-apple-id-guide.html" data-search="独享日区、韩区、港区、台区 id 配置与获取与日韩港台服游戏下载教程 针对日服二次元手游、韩服竞技游戏及港台繁体中文应用，详细对比日区、韩区、港区、台区 apple id 的生态特点与安全防封规范。">
+      <div class="card-title">独享日区、韩区、港区、台区 ID 配置与获取与日韩港台服游戏下载教程</div>
+      <div class="card-desc">针对日服二次元手游、韩服竞技游戏及港台繁体中文应用，详细对比日区、韩区、港区、台区 Apple ID 的生态特点与安全防封规范。</div>
+      <div class="card-foot">阅读技术文档 →</div>
+    </a>
+    <a class="card" href="./guides/sg-my-th-apple-id-guide.html" data-search="新加坡（新区）、马来西亚、泰国 apple id 配置与获取与东南亚跨区应用指南 专为东南亚跨境电商运营、东南亚服手游玩家及出境商旅用户整理的 singapore 新加坡、malaysia 马来西亚、thailand 泰国 apple id 使用与防封指南。">
+      <div class="card-title">新加坡（新区）、马来西亚、泰国 Apple ID 配置与获取与东南亚跨区应用指南</div>
+      <div class="card-desc">专为东南亚跨境电商运营、东南亚服手游玩家及出境商旅用户整理的 Singapore 新加坡、Malaysia 马来西亚、Thailand 泰国 Apple ID 使用与防封指南。</div>
+      <div class="card-foot">阅读技术文档 →</div>
+    </a>
+    <a class="card" href="./guides/switch-apple-id-regions-fast-guide.html" data-search="苹果手机怎么快速切换美区日区账号？新版ios找不到退出登录按钮解决教程 升级最新 ios 系统后，打开 app store 点头像找不到退出登录按钮？一文教你如何快速下拉找到隐藏的退出入口，以及多国 apple id 安全切换防风控技巧。">
+      <div class="card-title">苹果手机怎么快速切换美区日区账号？新版iOS找不到退出登录按钮解决教程</div>
+      <div class="card-desc">升级最新 iOS 系统后，打开 App Store 点头像找不到退出登录按钮？一文教你如何快速下拉找到隐藏的退出入口，以及多国 Apple ID 安全切换防风控技巧。</div>
+      <div class="card-foot">阅读技术文档 →</div>
+    </a>
+    <a class="card" href="./guides/uk-apple-id-buy-guide.html" data-search="独享英区 id 配置与获取与英国 apple id 欧区应用下载防封教程 详细介绍英国区（uk）apple id 独享老号优势、欧区独占金融与办公软件下载方法，以及英区账号安全换绑与防封规范。">
+      <div class="card-title">独享英区 ID 配置与获取与英国 Apple ID 欧区应用下载防封教程</div>
+      <div class="card-desc">详细介绍英国区（UK）Apple ID 独享老号优势、欧区独占金融与办公软件下载方法，以及英区账号安全换绑与防封规范。</div>
+      <div class="card-foot">阅读技术文档 →</div>
+    </a>
+    <a class="card" href="./guides/us-apple-id-gift-card-recharge.html" data-search="美区 apple id 怎么充值余额？美国苹果礼品卡配置与获取与免税州地址设置教程 手把手教你在美区 app store 兑换美国苹果礼品卡（gift card）充值余额，以及配置俄勒冈 oregon 等免税州账单地址避免额外消费税。">
+      <div class="card-title">美区 Apple ID 怎么充值余额？美国苹果礼品卡配置与获取与免税州地址设置教程</div>
+      <div class="card-desc">手把手教你在美区 App Store 兑换美国苹果礼品卡（Gift Card）充值余额，以及配置俄勒冈 Oregon 等免税州账单地址避免额外消费税。</div>
+      <div class="card-foot">阅读技术文档 →</div>
+    </a>
+    <a class="card" href="./guides/us-hk-jp-tw-apple-id-comparison.html" data-search="美区、港区、日区、台区 apple id 有什么区别？海外游戏与应用选区指南 全面对比美国、香港、日本、台湾、韩国及英国 apple id 的 app store 应用生态差异，帮助你根据目标软件和手游精准选择对应国家外区账号。">
+      <div class="card-title">美区、港区、日区、台区 Apple ID 有什么区别？海外游戏与应用选区指南</div>
+      <div class="card-desc">全面对比美国、香港、日本、台湾、韩国及英国 Apple ID 的 App Store 应用生态差异，帮助你根据目标软件和手游精准选择对应国家外区账号。</div>
+      <div class="card-foot">阅读技术文档 →</div>
+    </a>
+    <a class="card" href="./guides/what-is-apple-id-register-guide.html" data-search="什么是apple id？2026最新苹果id注册与免信用卡开通全流程教程 零基础看懂什么是 apple id 及其核心作用，手把手教你如何在手机或网页端注册全新苹果账号，以及如何跳过信用卡绑定直接下载 app store 应用。">
+      <div class="card-title">什么是Apple ID？2026最新苹果ID注册与免信用卡开通全流程教程</div>
+      <div class="card-desc">零基础看懂什么是 Apple ID 及其核心作用，手把手教你如何在手机或网页端注册全新苹果账号，以及如何跳过信用卡绑定直接下载 App Store 应用。</div>
+      <div class="card-foot">阅读技术文档 →</div>
+    </a>
+    <a class="card" href="./guides/where-to-buy-us-apple-id-safely.html" data-search="美区 apple id 配置与获取哪个网站靠谱？独享成品号挑选与防坑指南 对比共享号、新注册白号与 8-10 年老号的核心差异，教你如何甄别正规 24 小时自动发卡平台，确保买到的美区 apple id 支持全套换绑且稳定耐用。">
+      <div class="card-title">美区 Apple ID 配置与获取哪个网站靠谱？独享成品号挑选与防坑指南</div>
+      <div class="card-desc">对比共享号、新注册白号与 8-10 年老号的核心差异，教你如何甄别正规 24 小时自动发卡平台，确保买到的美区 Apple ID 支持全套换绑且稳定耐用。</div>
+      <div class="card-foot">阅读技术文档 →</div>
+    </a></div>
+    <h2 class="sec-title">🌐 社交通讯与跨平台应用指南（6 篇）</h2>
+    <div class="grid">
+    <a class="card" href="./guides/chatgpt-ios-download-account.html" data-search="苹果手机下载官方正版 chatgpt app 与成品账号安全登录指南 介绍如何在 iphone 上切换美区或外区 apple id 下载 openai 官方正版 chatgpt 客户端，以及已过手机验证的 chatgpt 成品号安全使用技巧。">
+      <div class="card-title">苹果手机下载官方正版 ChatGPT App 与成品账号安全登录指南</div>
+      <div class="card-desc">介绍如何在 iPhone 上切换美区或外区 Apple ID 下载 OpenAI 官方正版 ChatGPT 客户端，以及已过手机验证的 ChatGPT 成品号安全使用技巧。</div>
+      <div class="card-foot">阅读技术文档 →</div>
+    </a>
+    <a class="card" href="./guides/google-gmail-account-guide.html" data-search="android 真机注册 google 谷歌 gmail 账号安全养号与防验证教程 详解高权重谷歌 gmail 账号与 8-10 年老号在手机和电脑端的正确登录方式，如何绑定辅助邮箱与两步验证避免触发异常安全验证。">
+      <div class="card-title">Android 真机注册 Google 谷歌 Gmail 账号安全养号与防验证教程</div>
+      <div class="card-desc">详解高权重谷歌 Gmail 账号与 8-10 年老号在手机和电脑端的正确登录方式，如何绑定辅助邮箱与两步验证避免触发异常安全验证。</div>
+      <div class="card-foot">阅读技术文档 →</div>
+    </a>
+    <a class="card" href="./guides/telegram-number-change-backup-guide.html" data-search="telegram 更换手机号（无缝换绑）、账号注销与聊天记录备份指南 2026年最新 telegram 更换绑定手机号（无缝迁移聊天记录与群组）、账号长期未登录自动销毁设置、手动注销流程及桌面端聊天数据本地导出备份完整指南。">
+      <div class="card-title">Telegram 更换手机号（无缝换绑）、账号注销与聊天记录备份指南</div>
+      <div class="card-desc">2026年最新 Telegram 更换绑定手机号（无缝迁移聊天记录与群组）、账号长期未登录自动销毁设置、手动注销流程及桌面端聊天数据本地导出备份完整指南。</div>
+      <div class="card-foot">阅读技术文档 →</div>
+    </a>
+    <a class="card" href="./guides/telegram-register-guide.html" data-search="telegram 官方客户端注册与账号安全设置指南 2026年最新 telegram 官方客户端下载、账号注册流程、收不到短信验证码排查及账号安全设置指南（适用于海外出行、跨境商务沟通场景）。">
+      <div class="card-title">Telegram 官方客户端注册与账号安全设置指南</div>
+      <div class="card-desc">2026年最新 Telegram 官方客户端下载、账号注册流程、收不到短信验证码排查及账号安全设置指南（适用于海外出行、跨境商务沟通场景）。</div>
+      <div class="card-foot">阅读技术文档 →</div>
+    </a>
+    <a class="card" href="./guides/telegram-security-multidevice-guide.html" data-search="telegram 多端同步登录、设备管理与账号防盗号安全设置指南 2026年最新 telegram 多端同步登录（手机与电脑桌面端）、已登录设备安全管理、异常终端踢出、防诈骗与账号防盗号完整设置指南。">
+      <div class="card-title">Telegram 多端同步登录、设备管理与账号防盗号安全设置指南</div>
+      <div class="card-desc">2026年最新 Telegram 多端同步登录（手机与电脑桌面端）、已登录设备安全管理、异常终端踢出、防诈骗与账号防盗号完整设置指南。</div>
+      <div class="card-foot">阅读技术文档 →</div>
+    </a>
+    <a class="card" href="./guides/telegram-verification-code-guide.html" data-search="telegram 验证码收不到怎么办？官方验证机制与软件端排查指南 2026年最新 telegram 官方客户端验证码接收机制说明与软件排查指南：详解应用内官方服务通知验证码、手机系统短信过滤设置、官方正版客户端校验及频繁请求冷却规则。">
+      <div class="card-title">Telegram 验证码收不到怎么办？官方验证机制与软件端排查指南</div>
+      <div class="card-desc">2026年最新 Telegram 官方客户端验证码接收机制说明与软件排查指南：详解应用内官方服务通知验证码、手机系统短信过滤设置、官方正版客户端校验及频繁请求冷却规则。</div>
+      <div class="card-foot">阅读技术文档 →</div>
+    </a></div>
+  </div>
+  <footer>Technical Documentation Archive · 仅供技术学习与故障排查参考</footer>
+<script>
+function filterCards() {
+  var kw = document.getElementById('q').value.trim().toLowerCase();
+  var cards = document.querySelectorAll('.card');
+  var visible = 0;
+  cards.forEach(function(c) {
+    var ok = !kw || c.getAttribute('data-search').indexOf(kw) !== -1;
+    c.style.display = ok ? 'flex' : 'none';
+    if (ok) visible++;
+  });
+  document.getElementById('cnt').innerText = visible;
+}
+</script>
+</body>
+</html>

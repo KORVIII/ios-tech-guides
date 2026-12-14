@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="2026年最新 Telegram 更换绑定手机号（无缝迁移聊天记录与群组）、账号长期未登录自动销毁设置、手动注销流程及桌面端聊天数据本地导出备份完整指南。" />
+  <meta name="robots" content="noindex, follow">
+  <title>Telegram 更换手机号（无缝换绑）、账号注销与聊天记录备份指南</title>
+  <style>
+    :root {
+      --primary: #24A1DE;
+      --primary-dark: #1B86BA;
+      --primary-light: #EBF7FD;
+      --bg-body: #F4F6F9;
+      --bg-card: #FFFFFF;
+      --text-main: #1E293B;
+      --text-secondary: #475569;
+      --text-muted: #94A3B8;
+      --border-color: #E2E8F0;
+      --warning-bg: #FFFBEB;
+      --warning-border: #F59E0B;
+      --warning-text: #92400E;
+      --danger-bg: #FEF2F2;
+      --danger-border: #EF4444;
+      --danger-text: #991B1B;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; background-color: var(--bg-body); color: var(--text-main); line-height: 1.7; padding-bottom: 48px; }
+    .topbar { background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 12px 16px; }
+    .topbar-inner { max-width: 720px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .topbar .brand { font-weight: 700; color: #0f172a; text-decoration: none; font-size: 16px; }
+    .topbar .nav-links a { color: #24A1DE; text-decoration: none; font-size: 14px; font-weight: 600; }
+    .hero { background: linear-gradient(135deg, #2AABEE 0%, #229ED9 60%, #1982B8 100%); color: #FFFFFF; padding: 36px 20px 44px; position: relative; overflow: hidden; border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; box-shadow: 0 10px 25px rgba(34, 158, 217, 0.25); }
+    .hero-inner { max-width: 720px; margin: 0 auto; position: relative; z-index: 1; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge { background: rgba(255, 255, 255, 0.2); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .hero h1 { font-size: 24px; line-height: 1.35; font-weight: 700; margin-bottom: 12px; }
+    .hero p { font-size: 14.5px; opacity: 0.92; line-height: 1.6; }
+    .container { max-width: 720px; margin: -22px auto 0; padding: 0 16px; position: relative; z-index: 2; }
+    .toc-card { background: var(--bg-card); border-radius: var(--radius-lg); padding: 18px 20px; box-shadow: var(--shadow-md); margin-bottom: 20px; border: 1px solid rgba(226, 232, 240, 0.8); }
+    .toc-title { font-size: 14px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.8px; margin-bottom: 12px; }
+    .toc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .toc-item { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text-main); background: #F8FAFC; padding: 10px 12px; border-radius: var(--radius-sm); font-size: 13.5px; font-weight: 600; border: 1px solid var(--border-color); }
+    .toc-num { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 11px; font-weight: 700; flex-shrink: 0; }
+    .card { background: var(--bg-card); border-radius: var(--radius-lg); padding: 22px 20px; box-shadow: var(--shadow-sm); margin-bottom: 18px; border: 1px solid var(--border-color); }
+    .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #F1F5F9; }
+    .section-icon { width: 34px; height: 34px; border-radius: 10px; background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; flex-shrink: 0; }
+    .section-header h2 { font-size: 18px; font-weight: 700; color: var(--text-main); line-height: 1.3; }
+    p { font-size: 15px; color: var(--text-secondary); margin-bottom: 12px; }
+    p:last-child { margin-bottom: 0; }
+    .callout { padding: 14px 16px; border-radius: var(--radius-md); margin: 14px 0; font-size: 14px; line-height: 1.65; border-left: 4px solid; }
+    .callout-title { font-weight: 700; margin-bottom: 4px; }
+    .callout.warning { background: var(--warning-bg); border-color: var(--warning-border); color: var(--warning-text); }
+    .callout.info { background: var(--primary-light); border-color: var(--primary); color: #0C4A6E; }
+    .callout.danger { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-text); }
+    .checklist { list-style: none; margin: 10px 0; }
+    .checklist li { position: relative; padding-left: 26px; margin-bottom: 10px; font-size: 14.5px; color: var(--text-secondary); }
+    .checklist li::before { content: "✓"; position: absolute; left: 0; top: 1px; width: 18px; height: 18px; background: var(--primary-light); color: var(--primary); border-radius: 50%; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .steps { position: relative; padding-left: 28px; margin-top: 10px; }
+    .steps::before { content: ""; position: absolute; left: 10px; top: 8px; bottom: 8px; width: 2px; background: #E2E8F0; }
+    .step-item { position: relative; margin-bottom: 20px; }
+    .step-item:last-child { margin-bottom: 0; }
+    .step-dot { position: absolute; left: -28px; top: 2px; width: 22px; height: 22px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 4px #FFFFFF; }
+    .step-title { font-size: 15.5px; font-weight: 700; color: var(--text-main); margin-bottom: 6px; }
+    .step-desc { font-size: 14.5px; color: var(--text-secondary); line-height: 1.65; }
+    .code-copy-box { display: flex; align-items: center; justify-content: space-between; background: #F8FAFC; border: 1px dashed #CBD5E1; padding: 8px 12px; border-radius: 8px; margin-top: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13px; color: var(--primary-dark); word-break: break-all; }
+    .copy-btn { background: var(--primary); color: #fff; border: none; padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; flex-shrink: 0; margin-left: 8px; }
+    .faq-item { border: 1px solid var(--border-color); border-radius: var(--radius-md); margin-bottom: 10px; overflow: hidden; background: #FFFFFF; }
+    .faq-item:last-child { margin-bottom: 0; }
+    .faq-q { width: 100%; text-align: left; background: #F8FAFC; border: none; padding: 14px 16px; font-size: 14.5px; font-weight: 700; color: var(--text-main); display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 10px; }
+    .faq-q .arrow { font-size: 12px; color: var(--primary); transition: transform 0.25s ease; flex-shrink: 0; }
+    .faq-item.open .faq-q .arrow { transform: rotate(180deg); }
+    .faq-a { display: none; padding: 14px 16px; font-size: 14px; color: var(--text-secondary); line-height: 1.65; border-top: 1px solid var(--border-color); background: #FFFFFF; }
+    .faq-item.open .faq-a { display: block; }
+    .compliance-box { background: #F8FAFC; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 16px; margin-top: 18px; font-size: 13px; color: var(--text-secondary); line-height: 1.65; }
+    .compliance-box strong { color: var(--text-main); display: block; margin-bottom: 4px; }
+    footer { text-align: center; padding: 20px 16px 0; font-size: 12.5px; color: var(--text-muted); }
+    .toast { position: fixed; left: 50%; bottom: 32px; transform: translateX(-50%); background: rgba(15, 23, 42, 0.88); color: #fff; padding: 8px 16px; border-radius: 999px; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; z-index: 100; white-space: nowrap; }
+    .toast.show { opacity: 1; }
+    @media (min-width: 600px) { .hero h1 { font-size: 28px; } .toc-grid { grid-template-columns: repeat(3, 1fr); } }
+  </style>
+</head>
+<body>
+  <header class="topbar" style="background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%);color:#fff;padding:18px 20px;border-bottom:none;"><div class="topbar-inner" style="max-width:880px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;"><a href="../index.html" class="brand" style="color:#fff;font-weight:700;font-size:18px;text-decoration:none;">技术使用与排查文档库</a><nav class="nav-links"><a href="../index.html" style="color:#fff;background:rgba(255,255,255,0.16);padding:6px 14px;border-radius:999px;font-size:13.5px;text-decoration:none;">← 返回全部指南目录</a></nav></div></header>
+        <div class="step-item">
+          <div class="step-dot">2</div>
+          <div class="step-title">进入手机号修改入口</div>
+          <div class="step-desc">打开手机端 <strong>Settings（设置）</strong>，点击顶部的个人手机号码栏，在说明页面底部点击蓝色的 <strong>Change Number（更改号码）</strong> 按钮。</div>
+        </div>
+        <div class="step-item">
+          <div class="step-dot">3</div>
+          <div class="step-title">输入新国家区号与新手机号</div>
+          <div class="step-desc">选择新手机卡所属国家/地区区号（如 <code>+86</code>、<code>+852</code>、<code>+1</code> 等），准确填入新手机号码后点击右上角 <strong>Next / 继续</strong>。</div>
+        </div>
+        <div class="step-item">
+          <div class="step-dot">4</div>
+          <div class="step-title">填写新手机收到的验证码</div>
+          <div class="step-desc">新手机卡会收到一条 5 位数短信验证码，填入后即刻完成换绑。已保存你旧号且未被你屏蔽的联系人，其通讯录会自动更新为你的新号码（若隐私设置隐藏了手机号则不会暴露）。</div>
+        </div>
+      </div>
+      <div class="callout warning">
+        <div class="callout-title">⚠️ 如果新手机号之前已经注册过小号怎么办？</div>
+        若输入新号时提示该号码已关联其他账号，直接换绑会报错。需先用另一台设备登录该新号对应的旧账号并将其注销（见第 5 步），再回来执行主账号换绑操作。
+      </div>
+    </section>
+
+    <section id="sec-export" class="card">
+      <div class="section-header">
+        <div class="section-icon">2</div>
+        <h2>如何导出备份全部聊天记录与文件</h2>
+      </div>
+      <p>手机端 App 暂不支持一键全量导出离线文件，如需将重要商务沟通记录、合同附件或图片备份到本地硬盘，可使用官方电脑桌面端（Telegram Desktop）：</p>
+      <div class="steps">
+        <div class="step-item">
+          <div class="step-dot">1</div>
+          <div class="step-title">登录电脑版官方客户端</div>
+          <div class="step-desc">在 Windows 或 macOS 电脑上打开官方 <strong>Telegram Desktop</strong> 并完成扫码登录。</div>
+        </div>
+        <div class="step-item">
+          <div class="step-dot">2</div>
+          <div class="step-title">打开数据导出功能</div>
+          <div class="step-desc">点击左上角三条横线菜单 → <strong>Settings（设置）→ Advanced（高级）</strong>，向下滑动到底部点击 <strong>Export Telegram data（导出 Telegram 数据）</strong>。</div>
+        </div>
+        <div class="step-item">
+          <div class="step-dot">3</div>
+          <div class="step-title">勾选导出内容与格式</div>
+          <div class="step-desc">可按需勾选个人资料、私聊记录、群组消息、图片、视频及文件；格式建议选择 <strong>HTML（可直接在浏览器离线阅读）</strong> 或 JSON，设定保存路径后点击导出。</div>
+        </div>
+      </div>
+      <div class="callout info">
+        <div class="callout-title">🛡️ 24 小时安全延迟保护机制</div>
+        为防止盗号者登录后立刻窃取历史聊天数据，当你在一台新登录的电脑端点击导出数据时，系统会向手机端发送安全提醒并启动 <strong>24 小时安全等待期</strong>，24 小时后再次点击即可正式下载导出包。
+      </div>
+    </section>
+
+    <section id="sec-cache" class="card">
+      <div class="section-header">
+        <div class="section-icon">3</div>
+        <h2>清理本地缓存释放手机存储（不丢云端记录）</h2>
+      </div>
+      <p>由于 Telegram 所有文字与媒体文件均保存在云端，清理手机本地缓存<strong>不会删除任何聊天记录</strong>，日后需要时仍可随时重新下载：</p>
+      <ul class="checklist">
+        <li><strong>打开存储管理页：</strong>进入手机端 <strong>Settings（设置）→ Data and Storage（数据与存储）→ Storage Usage（存储空间使用情况）</strong>。</li>
+        <li><strong>一键清理缓存：</strong>点击 <strong>Clear Entire Cache（清除全部缓存）</strong>，可瞬间释放数 GB 被历史群聊图片、视频占用的手机空间。</li>
+        <li><strong>设置最大缓存上限：</strong>将 <em>Maximum Cache Size</em> 设为 <strong>5 GB 或 15 GB</strong>，并将 <em>Keep Media（保留媒体）</em> 调整为 <strong>1 周或 1 个月</strong>，系统会自动淘汰过期本地缓存。</li>
+      </ul>
+    </section>
+
+    <section id="sec-destroy" class="card">
+      <div class="section-header">
+        <div class="section-icon">4</div>
+        <h2>调整“长期未登录自动注销”期限</h2>
+      </div>
+      <p>Telegram 默认若连续 <strong>6 个月</strong>未上线，系统会自动永久销毁该账号及所有云端数据。若你只是阶段性出差或寒暑假回国，建议将期限调至最长：</p>
+      <ul class="checklist">
+        <li><strong>设置路径：</strong>手机端打开 <strong>Settings（设置）→ Privacy and Security（隐私与安全）</strong>。</li>
+        <li><strong>调整销毁时长：</strong>向下滑动找到 <strong>Delete My Account（删除我的账号）→ If Away For（如果离开超过）</strong>，建议改为最高的 <strong>18 months（18 个月）</strong> 或 <strong>1 year（1 年）</strong>，避免因几个月未登录导致账号被系统自动回收。</li>
+      </ul>
+    </section>
+
+    <section id="sec-delete" class="card">
+      <div class="section-header">
+        <div class="section-icon">5</div>
+        <h2>如何手动永久注销 Telegram 账号</h2>
+      </div>
+      <p>如果某些旧手机号不再使用且确认无需保留数据，可通过官方注销页面立即销毁账号（<strong>注意：注销操作不可逆，所有消息、群组及联系人将永久清除</strong>）：</p>
+      <div class="steps">
+        <div class="step-item">
+          <div class="step-dot">1</div>
+          <div class="step-title">访问官方账号注销网页</div>
+          <div class="step-desc">在手机或电脑浏览器中打开 Telegram 官方注销页面：</div>
+          <div class="code-copy-box">
+            <span>https://my.telegram.org/auth?to=delete</span>
+            <button class="copy-btn" onclick="copyText('https://my.telegram.org/auth?to=delete')">复制网址</button>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-dot">2</div>
+          <div class="step-title">输入带国际区号的完整手机号</div>
+          <div class="step-desc">输入格式例如 <code>+8613800138000</code> 或 <code>+12135550199</code>，点击 <strong>Next</strong>。</div>
+        </div>
+        <div class="step-item">
+          <div class="step-dot">3</div>
+          <div class="step-title">填入应用内收到的确认码并提交</div>
+          <div class="step-desc">你的 Telegram 客户端对话框内会收到一串字母+数字混合的确认码（非短信），复制粘贴回网页确认并点击 <strong>Delete My Account</strong> 即可完成注销。</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-faq" class="card">
+      <div class="section-header">
+        <div class="section-icon">6</div>
+        <h2>常见问题解答（FAQ）</h2>
+      </div>
+      <div class="faq-item open">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>Q1：更换新手机号后，我创建的群组和频道的群主权限会丢失吗？</span>
+          <span class="arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          不会丢失。使用内置的 <strong>Change Number（更改号码）</strong> 功能只是变更账号绑定的电话号码，你的账号内部 ID、所有群组/频道创建者权限、已购买的贴纸包以及 <code>@Username</code> 均会完整保留。
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>Q2：注销账号后，同一个手机号可以立刻重新注册吗？</span>
+          <span class="arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          通常情况下可以重新注册一个全新的空白账号，但如果同一个手机号在短期内反复注销并重新注册多次，系统会触发频率限制（提示需等待数天才能再次注册）。因此非必要请勿频繁注销重开。
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>Q3：旧手机卡已经彻底丢了/销号了，账号还能用吗？</span>
+          <span class="arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          只要你目前还有一台手机或电脑保持着该账号的登录状态，就可以正常使用，并且可以直接按照本文第 1 步的操作在设置里把手机号换绑为新的可用号码；但如果所有设备都已退出登录且旧卡无法补办，则无法再接收登录验证。
+        </div>
+      </div>
+
+      <div class="compliance-box">
+        <strong>合规与法律声明：</strong>
+        本指南仅面向海外留学、出境商旅、跨境电商及外贸从业人员提供软件功能科普与账号数据安全管理参考。请严格遵守《中华人民共和国网络安全法》《中华人民共和国数据安全法》及所在地相关法律法规，依法依规使用互联网通信工具，切勿利用网络从事任何违法违规或损害国家安全、公共利益的活动。
+      </div>
+    </section>
+
+    <footer>Technical Documentation Archive · 仅供技术学习与故障排查参考</footer>
+  </main>
+
+  <div id="toast" class="toast">已复制到剪贴板</div>
+
+  <script>
+    function toggleFaq(btn) { btn.parentElement.classList.toggle('open'); }
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(showToast).catch(() => fallbackCopy(text));
+      } else { fallbackCopy(text); }
+    }
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    function showToast() {
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { toast.classList.remove('show'); }, 2000);
+    }
+  </script>
+</body>
+</html>
