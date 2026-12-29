@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>苹果手机快捷键分享 - 按键组合、手势与效率技巧</title>
+  <meta name="description" content="整理苹果手机最实用的物理按键组合、屏幕手势操作、轻点背面快捷功能以及文字编辑技巧，提升日常使用效率。">
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --border: #e5e5ea;
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --code-bg: #f2f2f7;
+      --radius: 14px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111113;
+        --surface: #1c1c1e;
+        --text: #f5f5f7;
+        --muted: #a1a1a6;
+        --border: #2c2c2e;
+        --accent: #2997ff;
+        --accent-hover: #4aa8ff;
+        --code-bg: #2c2c2e;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .home-btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 32px;
+      margin-bottom: 24px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 30px;
+      line-height: 1.3;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 21px;
+      margin-bottom: 14px;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    p {
+      margin-bottom: 12px;
+      font-size: 15px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      padding-left: 22px;
+      margin-bottom: 12px;
+    }
+
+    li {
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 2px 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin: 0 2px;
+    }
+
+    .note {
+      background: var(--code-bg);
+      border-left: 3px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: 0 10px 10px 0;
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      .hero, .section-card {
+        padding: 22px 18px;
+      }
+      h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <span class="brand">苹果设备使用指南</span>
+      <a href="/" class="home-btn">← 回到首页</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-tag">效率技巧分享</span>
+      <h1>苹果手机快捷键分享</h1>
+      <p class="subtitle">整理日常高频使用的物理按键组合、屏幕手势操作、轻点背面快捷方式以及文字编辑小技巧，让手机操作更顺手。</p>
+    </section>
+
+    <div class="bento-grid">
+      <div class="card">
+        <h3>物理按键组合</h3>
+        <p style="color: var(--muted); font-size: 14px;">通过侧边键与音量键配合，快速完成截屏、关机或紧急情况下的强制重启。</p>
+      </div>
+      <div class="card">
+        <h3>轻点背面触发</h3>
+        <p style="color: var(--muted); font-size: 14px;">在设置中开启“轻点背面”，敲击手机背板两下或三下即可直达常用功能。</p>
+      </div>
+      <div class="card">
+        <h3>手势与文本编辑</h3>
+        <p style="color: var(--muted); font-size: 14px;">善用空格键光标移动与三指手势，在长段文字中定位和撤销操作非常省力。</p>
+      </div>
+    </div>
+
+    <section class="section-card">
+      <h2>一、常用物理按键组合（全面屏机型）</h2>
+      <ul>
+        <li><strong>快速截屏：</strong>同时按下 <span class="kbd">侧边电源键</span> + <span class="kbd">音量加键</span> 后立即松开，屏幕左下角会出现预览图，轻点即可编辑或裁剪。</li>
+        <li><strong>关机或呼出紧急呼叫：</strong>同时长按 <span class="kbd">侧边电源键</span> + <span class="kbd">任一音量键</span> 约两秒，屏幕会出现滑动关机滑块。</li>
+        <li><strong>强制重启（卡顿死机时使用）：</strong>先按一下 <span class="kbd">音量加键</span> 松开，再按一下 <span class="kbd">音量减键</span> 松开，最后长按 <span class="kbd">侧边电源键</span> 直到屏幕黑屏并出现苹果标志。</li>
+        <li><strong>快速拍照或录像：</strong>在相机界面无需切换模式，按一下 <span class="kbd">音量加键</span> 或 <span class="kbd">音量减键</span> 即可拍照；长按任一音量键可直接开始录制视频，松手停止。</li>
+      </ul>
+    </section>
+
+    <section class="section-card">
+      <h2>二、隐藏的“轻点背面”快捷键</h2>
+      <p>苹果手机可以将手机背板当作一个隐形按键，设置步骤如下：</p>
+      <ul>
+        <li>依次打开 <strong>设置</strong> → <strong>辅助功能</strong> → <strong>触控</strong> → 拉到最底部点击 <strong>轻点背面</strong>。</li>
+        <li>你可以分别为 <strong>轻点两下</strong> 和 <strong>轻点三下</strong> 绑定常用操作，例如：截屏、锁屏、手电筒、打开相机、返回主屏幕或下拉通知中心。</li>
+      </ul>
+      <div class="note">
+        <strong>使用建议：</strong>如果平时经常单手拿手机或手机壳较厚，建议将常用功能设为“轻点三下”，可以减少误触概率。
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>三、屏幕手势与文本编辑快捷操作</h2>
+      <ul>
+        <li><strong>一键回到页面顶部：</strong>在浏览器、微信或备忘录中翻看很长的内容时，直接轻点屏幕最顶部状态栏（时间或电池图标旁边的空白处），即可瞬间回到顶部。</li>
+        <li><strong>精准移动输入光标：</strong>打字时按住键盘上的 <span class="kbd">空格键</span> 不要松手，键盘会变成触控板，左右上下滑动手指即可精准移动光标位置。</li>
+        <li><strong>快速撤销与重做：</strong>不小心删错文字时，用 <strong>三指在屏幕上向左轻扫</strong> 即可撤销；三指向右轻扫可以恢复。也可以轻轻摇晃手机来触发撤销弹窗。</li>
+        <li><strong>快速切换后台软件：</strong>在屏幕最底部的横条上 <strong>左右轻扫</strong>，不需要上滑悬停，就能在最近使用的软件之间无缝切换。</li>
+        <li><strong>快速滚动长页面：</strong>拖动页面右侧出现的细滚动条不要松手，上下快速滑动即可迅速浏览超长网页或聊天记录。</li>
+        <li><strong>单手便捷访问：</strong>在“设置” → “辅助功能” → “触控”中开启“便捷访问”后，从屏幕底部横条 <strong>向下轻扫</strong>，上半部分屏幕内容会降下来，方便单手点击。</li>
+      </ul>
+    </section>
+
+    <section class="section-card">
+      <h2>四、控制中心里的实用捷径</h2>
+      <p>从屏幕右上角向下滑动打开控制中心，很多图标<strong>长按</strong>后会展开更多隐藏功能：</p>
+      <ul>
+        <li><strong>长按手电筒图标：</strong>可以上下滑动调节手电筒的亮度档位（共四档）。</li>
+        <li><strong>长按计时器图标：</strong>可以直接上下滑动选择 1 分钟至 2 小时的倒计时，点击开始即可，不用打开时钟软件。</li>
+        <li><strong>长按屏幕录制图标：</strong>可以决定录屏时是否同时开启麦克风收音。</li>
+      </ul>
+    </section>
+
+    <div class="footer">
+      <p style="color: var(--muted); font-size: 13px; margin-bottom: 16px;">本页面为纯操作技巧分享，不含任何广告与商业推广内容。</p>
+      <a href="/" class="home-btn">← 回到首页</a>
+    </div>
+  </main>
+</body>
+</html>

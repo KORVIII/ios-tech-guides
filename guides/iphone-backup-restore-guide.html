@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>苹果手机数据备份与恢复基础指南 - 电脑本地备份与安全换机</title>
+  <meta name="description" content="介绍苹果手机通过数据线连接电脑进行整机本地备份的步骤，以及日常防丢失、换机恢复前的注意事项。">
+  <style>
+    :root { --bg: #f5f5f7; --surface: #ffffff; --text: #1d1d1f; --muted: #6e6e73; --border: #e5e5ea; --accent: #0071e3; --accent-hover: #0077ed; --code-bg: #f2f2f7; --radius: 14px; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #111113; --surface: #1c1c1e; --text: #f5f5f7; --muted: #a1a1a6; --border: #2c2c2e; --accent: #2997ff; --accent-hover: #4aa8ff; --code-bg: #2c2c2e; } }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    .topbar { position: sticky; top: 0; z-index: 100; background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .topbar-inner { max-width: 920px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { font-size: 15px; font-weight: 600; color: var(--text); text-decoration: none; }
+    .home-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; background: var(--accent); color: #ffffff; font-size: 14px; font-weight: 500; text-decoration: none; transition: background 0.2s ease, transform 0.15s ease; }
+    .home-btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .container { max-width: 920px; margin: 0 auto; padding: 36px 20px 64px; }
+    .hero { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 36px 32px; margin-bottom: 24px; }
+    .hero-tag { display: inline-block; font-size: 12px; font-weight: 600; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); padding: 4px 10px; border-radius: 999px; margin-bottom: 14px; }
+    h1 { font-size: 30px; line-height: 1.3; margin-bottom: 12px; letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); font-size: 16px; }
+    .section-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px 32px; margin-bottom: 20px; }
+    h2 { font-size: 21px; margin-bottom: 14px; letter-spacing: -0.01em; }
+    ul { padding-left: 22px; margin-bottom: 12px; }
+    li { margin-bottom: 10px; font-size: 15px; }
+    .note { background: var(--code-bg); border-left: 3px solid var(--accent); padding: 14px 16px; border-radius: 0 10px 10px 0; font-size: 14px; color: var(--muted); margin-top: 14px; }
+    .footer { text-align: center; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border); }
+    @media (max-width: 600px) { .hero, .section-card { padding: 22px 18px; } h1 { font-size: 24px; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <span class="brand">苹果设备使用指南</span>
+      <a href="/" class="home-btn">← 回到首页</a>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <span class="hero-tag">数据安全指南</span>
+      <h1>苹果手机数据备份与恢复基础指南</h1>
+      <p class="subtitle">手机资料越存越多，养成定期备份的习惯可以有效防止意外丢失、进水损坏或升级失败带来的数据风险。</p>
+    </section>
+    <section class="section-card">
+      <h2>一、通过电脑进行本地完整备份</h2>
+      <ul>
+        <li><strong>准备连接：</strong>使用品质可靠的数据线将苹果手机连接至个人电脑，解锁手机屏幕，在弹窗中点击 <strong>信任</strong> 并输入锁屏密码。</li>
+        <li><strong>打开设备管理：</strong>在苹果电脑上打开“访达”，在视窗电脑上打开官方设备管理软件，选中已连接的手机图标。</li>
+        <li><strong>开始备份：</strong>在备份选项中选择 <strong>将此设备的所有数据备份到这台电脑</strong>，建议同时勾选“加密本地备份”并妥善记下自己设置的密码，这样可一并保存更多个人健康与配置数据。</li>
+        <li><strong>点击立即备份：</strong>等待进度条走完，期间请勿拔掉数据线。</li>
+      </ul>
+    </section>
+    <section class="section-card">
+      <h2>二、恢复数据与日常注意事项</h2>
+      <ul>
+        <li><strong>检查硬盘空间：</strong>本地备份所需空间与手机已用容量接近，备份前请确认电脑对应磁盘剩余空间充足。</li>
+        <li><strong>恢复操作：</strong>换新手机或重置设备后，连接同一台电脑并点击 <strong>恢复备份</strong>，选择最新日期的备份记录即可还原。</li>
+        <li><strong>定期更新备份：</strong>建议每季度或重要旅行归来、系统大版本更新前顺手备份一次。</li>
+      </ul>
+      <div class="note"><strong>安全提醒：</strong>如勾选了本地备份加密，请务必牢记加密密码，系统无法通过其他方式找回已遗忘的本地备份密码。</div>
+    </section>
+    <div class="footer">
+      <p style="color: var(--muted); font-size: 13px; margin-bottom: 16px;">本页面为纯数据保护指南，不含任何广告与商业推广内容。</p>
+      <a href="/" class="home-btn">← 回到首页</a>
+    </div>
+  </main>
+</body>
+</html>

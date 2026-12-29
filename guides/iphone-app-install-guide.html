@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>苹果手机软件安装指南 - 官方下载、更新与常见问题排查</title>
+  <meta name="description" content="详细介绍苹果手机通过官方应用商店安全下载、安装、更新软件的步骤，以及存储不足、下载卡顿等常见问题的解决方法。">
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --border: #e5e5ea;
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --code-bg: #f2f2f7;
+      --radius: 14px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111113;
+        --surface: #1c1c1e;
+        --text: #f5f5f7;
+        --muted: #a1a1a6;
+        --border: #2c2c2e;
+        --accent: #2997ff;
+        --accent-hover: #4aa8ff;
+        --code-bg: #2c2c2e;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .home-btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 32px;
+      margin-bottom: 24px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 30px;
+      line-height: 1.3;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 21px;
+      margin-bottom: 14px;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    p {
+      margin-bottom: 12px;
+      font-size: 15px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ol, ul {
+      padding-left: 22px;
+      margin-bottom: 12px;
+    }
+
+    li {
+      margin-bottom: 8px;
+      font-size: 15px;
+    }
+
+    .step-badge {
+      display: inline-block;
+      min-width: 24px;
+      height: 24px;
+      line-height: 24px;
+      text-align: center;
+      border-radius: 50%;
+      background: var(--code-bg);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 13px;
+      margin-right: 8px;
+    }
+
+    .step-row {
+      display: flex;
+      align-items: flex-start;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .step-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .step-content {
+      flex: 1;
+      font-size: 15px;
+    }
+
+    .note {
+      background: var(--code-bg);
+      border-left: 3px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: 0 10px 10px 0;
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      .hero, .section-card {
+        padding: 22px 18px;
+      }
+      h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <span class="brand">苹果设备使用指南</span>
+      <a href="/" class="home-btn">← 回到首页</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-tag">基础操作指南</span>
+      <h1>苹果手机软件安装指南</h1>
+      <p class="subtitle">从官方应用商店安全下载、版本更新管理到常见安装异常排查，一步步掌握苹果手机的软件安装与日常维护方法。</p>
+    </section>
+
+    <div class="bento-grid">
+      <div class="card">
+        <h3>官方唯一推荐渠道</h3>
+        <p style="color: var(--muted); font-size: 14px;">苹果手机自带的官方应用商店对上架软件均经过安全审核，能够有效避免恶意程序与隐私泄露。</p>
+      </div>
+      <div class="card">
+        <h3>安装前确认要点</h3>
+        <p style="color: var(--muted); font-size: 14px;">下载前建议确认当前网络稳定、设备剩余存储空间充足，并核对软件的开发者名称与系统版本要求。</p>
+      </div>
+      <div class="card">
+        <h3>下载后权限管理</h3>
+        <p style="color: var(--muted); font-size: 14px;">首次打开新软件时，根据实际功能需要授予位置、相册或相机权限，不相关的权限可随时选择拒绝。</p>
+      </div>
+    </div>
+
+    <section class="section-card">
+      <h2>一、通过官方应用商店下载安装</h2>
+      <p>苹果手机安装软件的标准流程非常简洁，只需按照以下步骤操作：</p>
+
+      <div class="step-row">
+        <span class="step-badge">1</span>
+        <div class="step-content">
+          <strong>打开官方应用商店：</strong>在主屏幕找到蓝色背景、白色“A”字图标的应用商店并轻点打开。
+        </div>
+      </div>
+      <div class="step-row">
+        <span class="step-badge">2</span>
+        <div class="step-content">
+          <strong>搜索目标软件：</strong>点击底部导航栏右下角的“搜索”图标，在顶部搜索框输入软件全称或关键词。
+        </div>
+      </div>
+      <div class="step-row">
+        <span class="step-badge">3</span>
+        <div class="step-content">
+          <strong>核对软件信息：</strong>点击进入软件详情页，查看开发者名称、用户评分、更新日期以及软件大小，确认无误后再下载。
+        </div>
+      </div>
+      <div class="step-row">
+        <span class="step-badge">4</span>
+        <div class="step-content">
+          <strong>点击获取并验证：</strong>免费软件点击“获取”（如以前下载过则显示云朵下载图标）。按照屏幕提示完成面容识别、触控识别或输入密码验证即可开始下载。
+        </div>
+      </div>
+      <div class="step-row">
+        <span class="step-badge">5</span>
+        <div class="step-content">
+          <strong>等待安装完成：</strong>软件图标会出现在主屏幕或资源库中，并显示圆形下载进度条。进度完成后即可点击打开使用。
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>二、软件更新与存储空间管理</h2>
+      <p>定期保持软件为最新版本可以修复已知问题并提升安全性，同时合理管理存储也能避免安装失败：</p>
+      <ul>
+        <li><strong>手动检查更新：</strong>打开官方应用商店，点击右上角的个人头像，向下滑动即可看到所有待更新软件，点击“全部更新”或单个软件旁的“更新”。</li>
+        <li><strong>开启自动更新：</strong>依次打开手机“设置” → “应用商店”，打开“应用更新”开关，设备在连接无线局域网并充电时会自动完成升级。</li>
+        <li><strong>卸载不常用软件：</strong>长按桌面图标选择“移除软件”，可选择“删除软件”彻底释放空间；若想保留内部数据，可在“设置” → “通用” → “储存空间”中选择“卸载软件”。</li>
+      </ul>
+    </section>
+
+    <section class="section-card">
+      <h2>三、常见安装问题排查</h2>
+      <ul>
+        <li><strong>一直显示“等待中”或进度条不动：</strong>轻点图标暂停下载，等待几秒后再次轻点恢复；若仍无反应，可尝试切换无线局域网与蜂窝数据，或重启手机后再试。</li>
+        <li><strong>提示存储空间不足：</strong>打开“设置” → “通用” → “储存空间”，清理缓存较大的聊天记录、相册中不再需要的视频，或卸载长期不用的软件。</li>
+        <li><strong>提示需要更高系统版本：</strong>部分新版软件对系统版本有最低要求，可在“设置” → “通用” → “软件更新”中检查并升级系统。</li>
+        <li><strong>应用商店页面加载缓慢：</strong>完全上滑关闭应用商店后台程序后重新打开，或检查当前设备时间是否设置为“自动设置”（路径：“设置” → “通用” → “日期与时间”）。</li>
+      </ul>
+      <div class="note">
+        <strong>安全提示：</strong>请遵守相关法律法规与网络安全规范，仅通过官方正规渠道获取和使用软件，切勿随意点击来源不明的安装链接或输入个人敏感信息。
+      </div>
+    </section>
+
+    <div class="footer">
+      <p style="color: var(--muted); font-size: 13px; margin-bottom: 16px;">本页面为纯操作指南，不含任何广告与商业推广内容。</p>
+      <a href="/" class="home-btn">← 回到首页</a>
+    </div>
+  </main>
+</body>
+</html>

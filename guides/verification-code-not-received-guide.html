@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>电脑和手机收不到验证码解决方案 - 短信与邮箱排查指南</title>
+  <meta name="description" content="整理手机收不到短信验证码、电脑收不到邮箱验证码的常见原因与逐步排查方法，包括拦截记录检查、网络重置与安全设置调整。">
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --border: #e5e5ea;
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --code-bg: #f2f2f7;
+      --radius: 14px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111113;
+        --surface: #1c1c1e;
+        --text: #f5f5f7;
+        --muted: #a1a1a6;
+        --border: #2c2c2e;
+        --accent: #2997ff;
+        --accent-hover: #4aa8ff;
+        --code-bg: #2c2c2e;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .home-btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 32px;
+      margin-bottom: 24px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 30px;
+      line-height: 1.3;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 21px;
+      margin-bottom: 14px;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    p {
+      margin-bottom: 12px;
+      font-size: 15px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      padding-left: 22px;
+      margin-bottom: 12px;
+    }
+
+    li {
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+
+    .step-badge {
+      display: inline-block;
+      min-width: 24px;
+      height: 24px;
+      line-height: 24px;
+      text-align: center;
+      border-radius: 50%;
+      background: var(--code-bg);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 13px;
+      margin-right: 8px;
+    }
+
+    .step-row {
+      display: flex;
+      align-items: flex-start;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .step-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .step-content {
+      flex: 1;
+      font-size: 15px;
+    }
+
+    .note {
+      background: var(--code-bg);
+      border-left: 3px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: 0 10px 10px 0;
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      .hero, .section-card {
+        padding: 22px 18px;
+      }
+      h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <span class="brand">设备使用与排查指南</span>
+      <a href="/" class="home-btn">← 回到首页</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-tag">故障排查指南</span>
+      <h1>电脑和手机收不到验证码解决方案</h1>
+      <p class="subtitle">登录软件或网页时迟迟收不到短信或邮件验证码？按照从简到繁的顺序排查拦截记录、信号网络与系统时间，通常几分钟内即可恢复正常。</p>
+    </section>
+
+    <div class="bento-grid">
+      <div class="card">
+        <h3>先查拦截与垃圾箱</h3>
+        <p style="color: var(--muted); font-size: 14px;">大部分收不到验证码的情况，其实是被手机短信过滤或电脑邮箱垃圾邮件规则自动归档了。</p>
+      </div>
+      <div class="card">
+        <h3>避免高频重复点击</h3>
+        <p style="color: var(--muted); font-size: 14px;">短时间内连续多次点击“重新发送”，容易触发系统防刷保护导致号码或邮箱被临时限制。</p>
+      </div>
+      <div class="card">
+        <h3>校对设备时间与网络</h3>
+        <p style="color: var(--muted); font-size: 14px;">系统时间偏差较大或无线信号不稳，会导致动态口令校验失败或消息延迟送达。</p>
+      </div>
+    </div>
+
+    <section class="section-card">
+      <h2>一、手机收不到短信验证码排查步骤</h2>
+      <div class="step-row">
+        <span class="step-badge">1</span>
+        <div class="step-content">
+          <strong>检查短信拦截与过滤列表：</strong>打开手机自带的“信息”或“短信”应用，查看“过滤信息”“未知发件人”或第三方安全软件的“骚扰拦截”栏目，确认验证码是否已被归类其中。
+        </div>
+      </div>
+      <div class="step-row">
+        <span class="step-badge">2</span>
+        <div class="step-content">
+          <strong>刷新蜂窝网络信号：</strong>在控制中心或下拉菜单中开启 <strong>飞行模式</strong>，等待约 10 秒后再关闭，让手机重新注册基站信号。若处于地下室或电梯等弱信号区，请移动到开阔位置再试。
+        </div>
+      </div>
+      <div class="step-row">
+        <span class="step-badge">3</span>
+        <div class="step-content">
+          <strong>确认手机话费与存储状态：</strong>检查号码是否处于停机、欠费或长期未用保护状态；同时确认手机机身存储未满，否则系统可能无法写入新短信。
+        </div>
+      </div>
+      <div class="step-row">
+        <span class="step-badge">4</span>
+        <div class="step-content">
+          <strong>检查短信中心或黑名单：</strong>在系统短信设置中确认未误屏蔽相关通知号码段，必要时重启一次手机以清除临时通信缓存。
+        </div>
+      </div>
+      <div class="step-row">
+        <span class="step-badge">5</span>
+        <div class="step-content">
+          <strong>尝试语音验证码：</strong>若当前平台提供“语音获取验证码”选项，可等待倒计时结束后切换为语音电话接听方式。
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>二、电脑收不到邮箱验证码排查步骤</h2>
+      <ul>
+        <li><strong>查看垃圾邮件与广告分类：</strong>登录网页版邮箱或桌面邮件客户端，重点检查 <strong>垃圾邮件</strong>、<strong>已删除邮件</strong>、<strong>订阅邮件</strong> 以及“广告邮件”文件夹，找到后可将其标记为“非垃圾邮件”。</li>
+        <li><strong>核对输入地址与空格：</strong>检查填写的邮箱地址是否有字母拼写错误，尤其是末尾是否不小心多复制了一个空格。</li>
+        <li><strong>检查邮箱容量与自动转发规则：</strong>若个人邮箱空间已满，新邮件会被系统退回；同时可在邮箱“设置” → “收信规则/黑白名单”中确认没有误拦截发送方域名。</li>
+        <li><strong>手动刷新或切换网页端查看：</strong>桌面邮件客户端有时存在同步延迟，建议直接打开浏览器登录网页版邮箱手动点击刷新，通常能更快看到最新邮件。</li>
+        <li><strong>校对电脑系统时间：</strong>若使用的是动态口令类软件或浏览器安全验证，请确保电脑日期与时间为自动同步状态（在系统设置中开启“自动设置时间”）。</li>
+      </ul>
+    </section>
+
+    <section class="section-card">
+      <h2>三、排查后仍未收到的通用处理建议</h2>
+      <ul>
+        <li><strong>等待冷却时间：</strong>部分平台在连续请求验证码超过 3 至 5 次后会临时限制发送，建议停止点击，等待 15 到 30 分钟后再重新尝试。</li>
+        <li><strong>核实是否是发送方服务器波动：</strong>若同时能正常接收其他平台的验证码，通常是当前网站或应用正在维护，稍后再试即可。</li>
+        <li><strong>更换其他验证方式：</strong>若该平台同时绑定了备用手机号、安全邮箱或已登录的其他常用设备，可优先选择其他方式完成验证。</li>
+      </ul>
+      <div class="note">
+        <strong>安全提示：</strong>验证码属于个人账户的重要安全凭证，请妥善保管，切勿通过聊天软件、电话或不明网页将收到的验证码透露给任何人。
+      </div>
+    </section>
+
+    <div class="footer">
+      <p style="color: var(--muted); font-size: 13px; margin-bottom: 16px;">本页面为纯排查技巧分享，不含任何广告与商业推广内容。</p>
+      <a href="/" class="home-btn">← 回到首页</a>
+    </div>
+  </main>
+</body>
+</html>

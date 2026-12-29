@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>苹果手机相机拍照设置与实用技巧 - 构图网格与清晰对焦</title>
+  <meta name="description" content="分享苹果手机相机必开的网格线、水平仪、镜像前置镜头设置，以及日常拍摄人像、夜景与文档扫描的实用小技巧。">
+  <style>
+    :root { --bg: #f5f5f7; --surface: #ffffff; --text: #1d1d1f; --muted: #6e6e73; --border: #e5e5ea; --accent: #0071e3; --accent-hover: #0077ed; --code-bg: #f2f2f7; --radius: 14px; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #111113; --surface: #1c1c1e; --text: #f5f5f7; --muted: #a1a1a6; --border: #2c2c2e; --accent: #2997ff; --accent-hover: #4aa8ff; --code-bg: #2c2c2e; } }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    .topbar { position: sticky; top: 0; z-index: 100; background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .topbar-inner { max-width: 920px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { font-size: 15px; font-weight: 600; color: var(--text); text-decoration: none; }
+    .home-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; background: var(--accent); color: #ffffff; font-size: 14px; font-weight: 500; text-decoration: none; transition: background 0.2s ease, transform 0.15s ease; }
+    .home-btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .container { max-width: 920px; margin: 0 auto; padding: 36px 20px 64px; }
+    .hero { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 36px 32px; margin-bottom: 24px; }
+    .hero-tag { display: inline-block; font-size: 12px; font-weight: 600; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); padding: 4px 10px; border-radius: 999px; margin-bottom: 14px; }
+    h1 { font-size: 30px; line-height: 1.3; margin-bottom: 12px; letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); font-size: 16px; }
+    .section-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px 32px; margin-bottom: 20px; }
+    h2 { font-size: 21px; margin-bottom: 14px; letter-spacing: -0.01em; }
+    ul { padding-left: 22px; margin-bottom: 12px; }
+    li { margin-bottom: 10px; font-size: 15px; }
+    .note { background: var(--code-bg); border-left: 3px solid var(--accent); padding: 14px 16px; border-radius: 0 10px 10px 0; font-size: 14px; color: var(--muted); margin-top: 14px; }
+    .footer { text-align: center; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border); }
+    @media (max-width: 600px) { .hero, .section-card { padding: 22px 18px; } h1 { font-size: 24px; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <span class="brand">苹果设备使用指南</span>
+      <a href="/" class="home-btn">← 回到首页</a>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <span class="hero-tag">影像技巧指南</span>
+      <h1>苹果手机相机拍照设置与实用技巧</h1>
+      <p class="subtitle">不需要复杂的摄影知识，打开几个系统隐藏的构图辅助开关，日常随手拍风景、美食和证件都能更端正清晰。</p>
+    </section>
+    <section class="section-card">
+      <h2>一、建议开启的基础相机设置</h2>
+      <p>依次打开 <strong>设置</strong> → <strong>相机</strong>，勾选以下实用选项：</p>
+      <ul>
+        <li><strong>网格：</strong>在取景框中显示九宫格辅助线，拍风景时将海平面或地平线对齐横线，拍人像时将主体放在交叉点附近，画面立刻更协调。</li>
+        <li><strong>水平仪：</strong>拍摄桌面美食或墙面建筑时，屏幕中央会出现一条细线，变为黄色即代表手机已经放平。</li>
+        <li><strong>镜像前置镜头：</strong>开启后自拍成片会与取景框看到的左右方向保持一致，不会出现“拍完脸歪了”的反差感。</li>
+        <li><strong>保留设置：</strong>如果平时习惯固定使用某种拍摄比例或实况开关状态，可在“保留设置”中勾选记住上次选择。</li>
+      </ul>
+    </section>
+    <section class="section-card">
+      <h2>二、日常拍摄高效小技巧</h2>
+      <ul>
+        <li><strong>锁定对焦与调节明暗：</strong>取景时 <strong>长按屏幕主体</strong> 约两秒，顶部会出现黄色“自动曝光/自动对焦锁定”提示，此时上下滑动小太阳图标即可自由提亮或压暗画面。</li>
+        <li><strong>擦拭镜头最管用：</strong>拍夜景出现明显光晕或拉丝光束时，多数是因为镜头沾了指纹油污，用柔软干净的布擦一下即可改善。</li>
+        <li><strong>自带文档扫描：</strong>打开系统自带的“备忘录”，新建笔记后点击下方相机图标选择 <strong>扫描文稿</strong>，系统会自动裁切纸张边缘并拉直，非常清晰。</li>
+      </ul>
+      <div class="note"><strong>拍摄提示：</strong>在室内或弱光环境下按下快门后，手部保持稳定多停顿半秒，成片锐度会更高。</div>
+    </section>
+    <div class="footer">
+      <p style="color: var(--muted); font-size: 13px; margin-bottom: 16px;">本页面为纯拍照技巧分享，不含任何广告与商业推广内容。</p>
+      <a href="/" class="home-btn">← 回到首页</a>
+    </div>
+  </main>
+</body>
+</html>

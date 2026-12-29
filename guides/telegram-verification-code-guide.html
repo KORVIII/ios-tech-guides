@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="description" content="2026年最新 Telegram 官方客户端验证码接收机制说明与软件排查指南：详解应用内官方服务通知验证码、手机系统短信过滤设置、官方正版客户端校验及频繁请求冷却规则。" />
-  <meta name="robots" content="noindex, follow">
-  <title>Telegram 验证码收不到怎么办？官方验证机制与软件端排查指南</title>
+  <link rel="canonical" href="https://www.id168.store/guides/telegram-verification-code-guide">
+  <title>Telegram 验证码收不到怎么办？官方验证机制与软件端排查指南 - ID168Store</title>
   <style>
     :root {
       --primary: #24A1DE;
@@ -83,7 +83,50 @@
   </style>
 </head>
 <body>
-  <header class="topbar" style="background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%);color:#fff;padding:18px 20px;border-bottom:none;"><div class="topbar-inner" style="max-width:880px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;"><a href="../index.html" class="brand" style="color:#fff;font-weight:700;font-size:18px;text-decoration:none;">技术使用与排查文档库</a><nav class="nav-links"><a href="../index.html" style="color:#fff;background:rgba(255,255,255,0.16);padding:6px 14px;border-radius:999px;font-size:13.5px;text-decoration:none;">← 返回全部指南目录</a></nav></div></header>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="https://www.id168.store/" class="brand">ID168Store 使用指南</a>
+      <nav class="nav-links"><a href="https://www.id168.store/">返回首页 →</a></nav>
+    </div>
+  </header>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="badge-row">
+        <span class="badge">2026 技术科普</span>
+        <span class="badge">客户端验证机制</span>
+        <span class="badge">海外出行与跨境办公</span>
+      </div>
+      <h1>Telegram 验证码收不到怎么办？官方验证机制与软件端排查指南</h1>
+      <p>面向海外留学、出境商旅及驻外工作场景：解析 Telegram 应用内验证码与运营商短信的触发逻辑，提供客户端版本、系统过滤与冷却机制的规范排查参考。</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="toc-card" aria-label="文章目录">
+      <div class="toc-title">📑 快速导航</div>
+      <div class="toc-grid">
+        <a href="#sec-mechanism" class="toc-item"><span class="toc-num">1</span>应用内验证机制</a>
+        <a href="#sec-client" class="toc-item"><span class="toc-num">2</span>官方客户端校验</a>
+        <a href="#sec-system" class="toc-item"><span class="toc-num">3</span>手机系统与时间设置</a>
+        <a href="#sec-cooldown" class="toc-item"><span class="toc-num">4</span>频率限制与冷却期</a>
+        <a href="#sec-format" class="toc-item"><span class="toc-num">5</span>区号与号码规范</a>
+        <a href="#sec-faq" class="toc-item"><span class="toc-num">6</span>常见疑问解答</a>
+      </div>
+    </nav>
+
+    <section id="sec-mechanism" class="card">
+      <div class="section-header">
+        <div class="section-icon">1</div>
+        <h2>机制一：区分“应用内通知验证码”与“手机短信”</h2>
+      </div>
+      <p>Telegram 的安全验证架构与传统即时通讯软件不同：当某个手机号已经在至少一台设备（如旧手机、平板或电脑桌面端）上保持登录状态时，新设备登录默认<strong>优先通过应用内安全通道推送验证码</strong>，而不会直接发送手机短信。</p>
+      <div class="steps">
+        <div class="step-item">
+          <div class="step-dot">1</div>
+          <div class="step-title">留意登录页面的英文状态提示</div>
+          <div class="step-desc">如果界面提示 <em>We've sent the code to the Telegram app on your other device</em>（验证码已发送至您其他设备上的 Telegram 应用），说明验证码已送达旧设备的 <strong>Telegram 官方服务对话框</strong>内，打开该对话即可看到 5 位数验证码。</div>
+        </div>
         <div class="step-item">
           <div class="step-dot">2</div>
           <div class="step-title">手动切换至短信下发通道</div>
@@ -184,7 +227,7 @@
       </div>
     </section>
 
-    <footer>Technical Documentation Archive · 仅供技术学习与故障排查参考</footer>
+    <footer>Telegram 官方验证机制与排查指南 · ID168Store 技术文档</footer>
   </main>
 
   <script>
